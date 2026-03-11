@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحولات المتكاملة - تسجيل ودخول</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* حاويات مشتركة */
+        .login-container, .signup-container, .app-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            animation: slideIn 0.5s ease;
+        }
+
+        .app-container {
+            max-width: 800px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* تنسيقات عامة */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #4a5568;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-group input.error {
+            border-color: #e53e3e;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+
+        .link-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #4a5568;
+        }
+
+        .link-text a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .link-text a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #e53e3e;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message {
+            color: #38a169;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            text-align: center;
+            display: none;
+        }
+
+        /* تنسيقات التطبيق الرئيسي */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .app-header h1 {
+            color: #4a5568;
+            font-size: 1.8rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-name {
+            color: #4a5568;
+            font-weight: 600;
+        }
+
+        .user-email {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .logout-btn {
+            padding: 8px 15px;
+            background: #e53e3e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #c53030;
+        }
+
+        .converters-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #4a5568;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .converter-panel {
+            display: none;
+        }
+
+        .converter-panel.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .converter-content {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .converter-title {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .result-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            margin-top: 20px;
+        }
+
+        .result-label {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .result-unit {
+            font-size: 1rem;
+            color: #718096;
+            margin-right: 5px;
+        }
+
+        .quick-values {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .quick-btn {
+            padding: 8px 15px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .quick-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .password-strength {
+            margin-top: 5px;
+            height: 5px;
+            border-radius: 5px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0;
+            transition: width 0.3s, background-color 0.3s;
+        }
+
+        .strength-text {
+            font-size: 0.8rem;
+            margin-top: 5px;
+            text-align: left;
+        }
+
+        /* تنسيقات متجاوبة */
+        @media (max-width: 600px) {
+            .app-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .converters-tabs {
+                flex-direction: column;
+            }
+            
+            .result-value {
+                font-size: 2rem;
+            }
+
+            .login-container, .signup-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحة إنشاء حساب جديد -->
+    <div id="signupScreen" class="signup-container" style="display: none;">
+        <div class="header">
+            <h1>📝 إنشاء حساب جديد</h1>
+            <p>أدخل بياناتك للتسجيل في التطبيق</p>
+        </div>
+        
+        <div class="input-group">
+            <label>الاسم الكامل</label>
+            <input type="text" id="signupFullName" placeholder="أدخل اسمك الكامل">
+        </div>
+
+        <div class="input-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="signupEmail" placeholder="example@email.com">
+        </div>
+        
+        <div class="input-group">
+            <label>اسم المستخدم</label>
+            <input type="text" id="signupUsername" placeholder="اختر اسم مستخدم">
+        </div>
+        
+        <div class="input-group">
+            <label>كلمة المرور</label>
+            <input type="password" id="signupPassword" placeholder="••••••••" onkeyup="checkPasswordStrength()">
+            <div class="password-strength">
+                <div class="strength-bar" id="strengthBar"></div>
+            </div>
+            <div class="strength-text" id="strengthText"></div>
+        </div>
+
+        <div class="input-group">
+            <label>تأكيد كلمة المرور</label>
+            <input type="password" id="signupConfirmPassword" placeholder="••••••••">
+        </div>
+        
+        <button class="btn" onclick="signup()">
+            <i>✨</i> إنشاء حساب
+        </button>
+
+        <div id="signupError" class="error-message"></div>
+        <div id="signupSuccess" class="success-message"></div>
+        
+        <div class="link-text">
+            لديك حساب بالفعل؟ <a onclick="showLoginScreen()">تسجيل الدخول</a>
+        </div>
+    </div>
+
+    <!-- صفحة الدخول -->
+    <div id="loginScreen" class="login-container">
+        <div class="header">
+            <h1>🔐 مرحباً بك</h1>
+            <p>سجل الدخول للمتابعة</p>
+        </div>
+        
+        <div class="input-group">
+            <label>اسم المستخدم أو البريد الإلكتروني</label>
+            <input type="text" id="loginUsername" placeholder="أدخل اسم المستخدم أو البريد">
+        </div>
+        
+        <div class="input-group">
+            <label>كلمة المرور</label>
+            <input type="password" id="loginPassword" placeholder="••••••••">
+        </div>
+        
+        <button class="btn" onclick="login()">
+            <i>🚀</i> دخول
+        </button>
+
+        <button class="btn btn-secondary" onclick="showSignupScreen()" style="margin-top: 10px;">
+            <i>📝</i> إنشاء حساب جديد
+        </button>
+        
+        <div id="loginError" class="error-message"></div>
+        
+        <div class="link-text">
+            <a onclick="showSignupScreen()">ليس لديك حساب؟ سجل الآن</a>
+        </div>
+    </div>
+
+    <!-- التطبيق الرئيسي -->
+    <div id="appScreen" class="app-container" style="display: none;">
+        <div class="app-header">
+            <div>
+                <h1>🔄 المحولات المتكاملة</h1>
+                <div class="user-email" id="displayUserEmail"></div>
+            </div>
+            <div class="user-info">
+                <div>
+                    <div class="user-name" id="displayUserName"></div>
+                    <div class="user-email" id="displayUsername"></div>
+                </div>
+                <button class="logout-btn" onclick="logout()">تسجيل خروج</button>
+            </div>
+        </div>
+
+        <!-- أزرار التنقل بين المحولات -->
+        <div class="converters-tabs">
+            <button class="tab-btn active" id="tab1" onclick="switchTab(1)">
+                <i>⚖️</i> غم ← كغم
+            </button>
+            <button class="tab-btn" id="tab2" onclick="switchTab(2)">
+                <i>💧</i> مل ← لتر
+            </button>
+        </div>
+
+        <!-- محول الغرام إلى كيلوغرام -->
+        <div id="converter1" class="converter-panel active">
+            <div class="converter-title">
+                <i>⚖️</i> تحويل الغرام (غم) إلى كيلوغرام (كغم)
+            </div>
+            
+            <div class="converter-content">
+                <div class="input-group">
+                    <label>أدخل القيمة بالغرام (غم)</label>
+                    <input type="number" id="gramsInput" placeholder="مثال: 1500" step="0.01" value="1000">
+                </div>
+                
+                <button class="btn" onclick="convertGramsToKg()" style="margin-top: 0;">
+                    <i>🔄</i> تحويل
+                </button>
+                
+                <div class="result-box">
+                    <div class="result-label">النتيجة</div>
+                    <div>
+                        <span class="result-value" id="kgResult">1.000</span>
+                        <span class="result-unit">كغم</span>
+                    </div>
+                </div>
+                
+                <div class="quick-values">
+                    <button class="quick-btn" onclick="setGramsValue(500)">500 غم</button>
+                    <button class="quick-btn" onclick="setGramsValue(1000)">1 كغم</button>
+                    <button class="quick-btn" onclick="setGramsValue(1500)">1.5 كغم</button>
+                    <button class="quick-btn" onclick="setGramsValue(2000)">2 كغم</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- محول الملليلتر إلى لتر -->
+        <div id="converter2" class="converter-panel">
+            <div class="converter-title">
+                <i>💧</i> تحويل الملليلتر (مل) إلى لتر
+            </div>
+            
+            <div class="converter-content">
+                <div class="input-group">
+                    <label>أدخل القيمة بالملليلتر (مل)</label>
+                    <input type="number" id="mlInput" placeholder="مثال: 1500" step="0.01" value="1000">
+                </div>
+                
+                <button class="btn" onclick="convertMlToLiters()" style="margin-top: 0;">
+                    <i>🔄</i> تحويل
+                </button>
+                
+                <div class="result-box">
+                    <div class="result-label">النتيجة</div>
+                    <div>
+                        <span class="result-value" id="literResult">1.000</span>
+                        <span class="result-unit">لتر</span>
+                    </div>
+                </div>
+                
+                <div class="quick-values">
+                    <button class="quick-btn" onclick="setMlValue(250)">250 مل</button>
+                    <button class="quick-btn" onclick="setMlValue(500)">500 مل</button>
+                    <button class="quick-btn" onclick="setMlValue(1000)">1 لتر</button>
+                    <button class="quick-btn" onclick="setMlValue(1500)">1.5 لتر</button>
+                    <button class="quick-btn" onclick="setMlValue(2000)">2 لتر</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // مفتاح التخزين المحلي
+        const STORAGE_KEY = 'app_users';
+        const CURRENT_USER_KEY = 'current_user';
+
+        // تهيئة المستخدمين في التخزين المحلي
+        function initUsers() {
+            if (!localStorage.getItem(STORAGE_KEY)) {
+                const defaultUsers = [
+                    {
+                        fullName: 'مستخدم تجريبي',
+                        email: 'demo@example.com',
+                        username: 'demo',
+                        password: 'demo123'
+                    }
+                ];
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultUsers));
+            }
+        }
+
+        // استدعاء التهيئة
+        initUsers();
+
+        // التحقق من حالة تسجيل الدخول عند تحميل الصفحة
+        window.onload = function() {
+            const currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+            
+            if (currentUser) {
+                showAppScreen(currentUser);
+            } else {
+                showLoginScreen();
+            }
+            
+            // تفعيل المحول الأول افتراضياً
+            convertGramsToKg();
+            convertMlToLiters();
+        };
+
+        // إظهار شاشة إنشاء حساب
+        function showSignupScreen() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('signupScreen').style.display = 'block';
+            document.getElementById('appScreen').style.display = 'none';
+            
+            // إخفاء الرسائل السابقة
+            document.getElementById('signupError').style.display = 'none';
+            document.getElementById('signupSuccess').style.display = 'none';
+        }
+
+        // إظهار شاشة الدخول
+        function showLoginScreen() {
+            document.getElementById('loginScreen').style.display = 'block';
+            document.getElementById('signupScreen').style.display = 'none';
+            document.getElementById('appScreen').style.display = 'none';
+            
+            // تنظيف الحقول
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('loginError').style.display = 'none';
+        }
+
+        // إظهار شاشة التطبيق
+        function showAppScreen(user) {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('signupScreen').style.display = 'none';
+            document.getElementById('appScreen').style.display = 'block';
+            
+            // عرض معلومات المستخدم
+            document.getElementById('displayUserName').innerHTML = `👤 ${user.fullName}`;
+            document.getElementById('displayUsername').innerHTML = `@${user.username}`;
+            document.getElementById('displayUserEmail').innerHTML = `📧 ${user.email}`;
+        }
+
+        // التحقق من قوة كلمة المرور
+        function checkPasswordStrength() {
+            const password = document.getElementById('signupPassword').value;
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+            
+            let strength = 0;
+            
+            if (password.length >= 8) strength += 25;
+            if (password.match(/[a-z]+/)) strength += 25;
+            if (password.match(/[A-Z]+/)) strength += 25;
+            if (password.match(/[0-9]+/)) strength += 25;
+            
+            strengthBar.style.width = strength + '%';
+            
+            if (strength <= 25) {
+                strengthBar.style.backgroundColor = '#e53e3e';
+                strengthText.textContent = 'كلمة مرور ضعيفة';
+                strengthText.style.color = '#e53e3e';
+            } else if (strength <= 50) {
+                strengthBar.style.backgroundColor = '#ed8936';
+                strengthText.textContent = 'كلمة مرور متوسطة';
+                strengthText.style.color = '#ed8936';
+            } else if (strength <= 75) {
+                strengthBar.style.backgroundColor = '#48bb78';
+                strengthText.textContent = 'كلمة مرور جيدة';
+                strengthText.style.color = '#48bb78';
+            } else {
+                strengthBar.style.backgroundColor = '#38a169';
+                strengthText.textContent = 'كلمة مرور قوية';
+                strengthText.style.color = '#38a169';
+            }
+        }
+
+        // دالة إنشاء حساب جديد
+        function signup() {
+            const fullName = document.getElementById('signupFullName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const username = document.getElementById('signupUsername').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            const errorDiv = document.getElementById('signupError');
+            const successDiv = document.getElementById('signupSuccess');
+            
+            // التحقق من الحقول الفارغة
+            if (!fullName || !email || !username || !password || !confirmPassword) {
+                errorDiv.textContent = '❌ جميع الحقول مطلوبة';
+                errorDiv.style.display = 'block';
+                successDiv.style.display = 'none';
+                return;
+            }
+            
+            // التحقق من صحة البريد الإلكتروني
+            if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+                errorDiv.textContent = '❌ البريد الإلكتروني غير صحيح';
+                errorDiv.style.display = 'block';
+                successDiv.style.display = 'none';
+                return;
+            }
+            
+            // التحقق من تطابق كلمات المرور
+            if (password !== confirmPassword) {
+                errorDiv.textContent = '❌ كلمات المرور غير متطابقة';
+                errorDiv.style.display = 'block';
+                successDiv.style.display = 'none';
+                return;
+            }
+            
+            // التحقق من طول كلمة المرور
+            if (password.length < 6) {
+                errorDiv.textContent = '❌ كلمة المرور يجب أن تكون 6 أحرف على الأقل';
+                errorDiv.style.display = 'block';
+                successDiv.style.display = 'none';
+                return;
+            }
+            
+            // جلب المستخدمين الحاليين
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            
+            // التحقق من عدم وجود اسم مستخدم مكرر
+            if (users.some(u => u.username === username)) {
+                errorDiv.textContent = '❌ اسم المستخدم موجود بالفعل';
+                errorDiv.style.display = 'block';
+                successDiv.style.display = 'none';
+                return;
+            }
+            
+            // التحقق من عدم وجود بريد إلكتروني مكرر
+            if (users.some(u => u.email === email)) {
+                errorDiv.textContent = '❌ البريد الإلكتروني مسجل بالفعل';
+                errorDiv.style.display = 'block';
+                successDiv.style.display = 'none';
+                return;
+            }
+            
+            // إنشاء حساب جديد
+            const newUser = {
+                fullName,
+                email,
+                username,
+                password,
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+            
+            // عرض رسالة نجاح
+            successDiv.textContent = '✅ تم إنشاء الحساب بنجاح! جاري تحويلك لتسجيل الدخول...';
+            successDiv.style.display = 'block';
+            errorDiv.style.display = 'none';
+            
+            // تنظيف الحقول
+            document.getElementById('signupFullName').value = '';
+            document.getElementById('signupEmail').value = '';
+            document.getElementById('signupUsername').value = '';
+            document.getElementById('signupPassword').value = '';
+            document.getElementById('signupConfirmPassword').value = '';
+            
+            // التوجيه لصفحة الدخول بعد 2 ثانية
+            setTimeout(() => {
+                showLoginScreen();
+            }, 2000);
+        }
+
+        // دالة تسجيل الدخول
+        function login() {
+            const loginInput = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errorDiv = document.getElementById('loginError');
+            
+            // التحقق من الحقول الفارغة
+            if (!loginInput || !password) {
+                errorDiv.textContent = '❌ جميع الحقول مطلوبة';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            // جلب المستخدمين
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            
+            // البحث عن المستخدم (باسم المستخدم أو البريد الإلكتروني)
+            const user = users.find(u => 
+                (u.username === loginInput || u.email === loginInput) && 
+                u.password === password
+            );
+            
+            if (user) {
+                // حفظ المستخدم الحالي
+                localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+                
+                // إخفاء رسالة الخطأ
+                errorDiv.style.display = 'none';
+                
+                // عرض شاشة التطبيق
+                showAppScreen(user);
+            } else {
+                errorDiv.textContent = '❌ اسم المستخدم أو كلمة المرور غير صحيحة';
+                errorDiv.style.display = 'block';
+            }
+        }
+
+        // دالة تسجيل الخروج
+        function logout() {
+            localStorage.removeItem(CURRENT_USER_KEY);
+            showLoginScreen();
+        }
+
+        // التبديل بين المحولات
+        function switchTab(tabNumber) {
+            document.getElementById('tab1').classList.remove('active');
+            document.getElementById('tab2').classList.remove('active');
+            document.getElementById('converter1').classList.remove('active');
+            document.getElementById('converter2').classList.remove('active');
+            
+            if (tabNumber === 1) {
+                document.getElementById('tab1').classList.add('active');
+                document.getElementById('converter1').classList.add('active');
+            } else {
+                document.getElementById('tab2').classList.add('active');
+                document.getElementById('converter2').classList.add('active');
+            }
+        }
+
+        // دوال محول الغرام إلى كيلوغرام
+        function convertGramsToKg() {
+            const gramsInput = document.getElementById('gramsInput');
+            const resultSpan = document.getElementById('kgResult');
+            
+            let grams = parseFloat(gramsInput.value);
+            
+            if (isNaN(grams)) {
+                resultSpan.textContent = '0.000';
+                return;
+            }
+            
+            let kg = grams / 1000;
+            resultSpan.textContent = kg.toFixed(3);
+        }
+
+        function setGramsValue(grams) {
+            document.getElementById('gramsInput').value = grams;
+            convertGramsToKg();
+        }
+
+        // دوال محول الملليلتر إلى لتر
+        function convertMlToLiters() {
+            const mlInput = document.getElementById('mlInput');
+            const resultSpan = document.getElementById('literResult');
+            
+            let ml = parseFloat(mlInput.value);
+            
+            if (isNaN(ml)) {
+                resultSpan.textContent = '0.000';
+                return;
+            }
+            
+            let liters = ml / 1000;
+            resultSpan.textContent = liters.toFixed(3);
+        }
+
+        function setMlValue(ml) {
+            document.getElementById('mlInput').value = ml;
+            convertMlToLiters();
+        }
+
+        // تحويل تلقائي عند كتابة القيم
+        document.getElementById('gramsInput').addEventListener('input', convertGramsToKg);
+        document.getElementById('mlInput').addEventListener('input', convertMlToLiters);
+
+        // تفعيل زر Enter في صفحات الدخول والتسجيل
+        document.getElementById('loginPassword').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                login();
+            }
+        });
+
+        document.getElementById('signupConfirmPassword').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                signup();
+            }
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
